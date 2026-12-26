@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="معرفی پروژه‌های ساخته‌شده؛ درسنامه و دروازه دانش">
+  <title>پروژه‌های من | دنیای ایده‌ها</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+    :root {
+      --bg:#0b1020; --panel:rgba(20,29,51,.78); --line:rgba(148,163,184,.16);
+      --text:#edf2ff; --muted:#a5b1ca; --blue:#69b7ff; --purple:#a78bfa;
+      --cyan:#67e8f9; --shadow:0 24px 70px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--text); font-family:"Vazirmatn",Tahoma,sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 8%,rgba(59,130,246,.18),transparent 34%),
+        radial-gradient(ellipse at 88% 20%,rgba(139,92,246,.18),transparent 32%),
+        radial-gradient(ellipse at 50% 100%,rgba(34,211,238,.09),transparent 38%),var(--bg);
+      overflow-x:hidden;
+    }
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 36px));margin:auto;position:relative}
+    header{padding:26px 0;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.4px}
+    .brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#60a5fa,#a78bfa);box-shadow:0 8px 28px #6366f155;font-size:21px}
+    .tag{font-size:12px;color:#c4d2ec;border:1px solid var(--line);padding:7px 12px;border-radius:99px;background:#ffffff08}
+    .hero{text-align:center;padding:76px 0 55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b8dfff;background:#60a5fa12;border:1px solid #60a5fa35;padding:8px 14px;border-radius:99px;font-size:13px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#67e8f9;box-shadow:0 0 14px #67e8f9}
+    h1{font-size:clamp(35px,6vw,62px);line-height:1.35;margin:22px 0 12px;font-weight:900;letter-spacing:-1.8px}
+    h1 span{background:linear-gradient(90deg,#7dd3fc,#a5b4fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:620px;margin:0 auto;color:var(--muted);font-size:16px;line-height:2.1}
+    .section-title{display:flex;align-items:center;gap:12px;margin:12px 0 22px;font-size:20px;font-weight:800}
+    .section-title:before{content:"";width:5px;height:25px;border-radius:5px;background:linear-gradient(#67e8f9,#a78bfa)}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:70px}
+    .card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:25px;
+      background:linear-gradient(145deg,rgba(30,41,67,.88),rgba(15,23,42,.82));box-shadow:var(--shadow);
+      transition:transform .25s,border-color .25s,background .25s}
+    .card:hover{transform:translateY(-5px);border-color:#8bafff66;background:linear-gradient(145deg,#243452,#111b31)}
+    .card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;left:-90px;top:-105px;
+      background:var(--glow,rgba(96,165,250,.12));filter:blur(4px);pointer-events:none}
+    .card-head{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+    .project-icon{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:27px;
+      background:var(--icon-bg,#2563eb24);border:1px solid var(--icon-border,#60a5fa44)}
+    h2{font-size:21px;margin:0 0 3px;font-weight:800}
+    .subtitle{font-size:12px;color:var(--muted)}
+    .desc{color:#bdc9df;line-height:2;margin:13px 0 20px;font-size:14px;min-height:55px}
+    .links{display:flex;flex-wrap:wrap;gap:9px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;
+      font-size:13px;font-weight:700;border:1px solid var(--line);background:#ffffff08;transition:.2s}
+    .btn:hover{background:#ffffff15;border-color:#94a3b866;transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(110deg,#2563eb,#7c3aed);border:0;box-shadow:0 7px 22px #4f46e544}
+    .btn.primary:hover{filter:brightness(1.13)}
+    .downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
+    .download{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#ffffff06;font-size:12px;transition:.2s}
+    .download:hover{background:#ffffff12;border-color:#8bafff66}
+    .file-icon{font-size:18px}
+    .download strong{display:block;font-size:12px;color:#e8efff}
+    .download small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .wide{grid-column:1/-1}
+    .note{font-size:11px;color:#8291ad;margin-top:14px}
+    footer{border-top:1px solid var(--line);padding:24px 0 34px;text-align:center;color:#8291ad;font-size:12px}
+    footer span{color:#b6c7e8}
+    @media(max-width:720px){.hero{padding:55px 0 40px}.projects{grid-template-columns:1fr}.desc{min-height:0}.tag{display:none}}
+    @media(max-width:420px){.wrap{width:calc(100% - 24px)}.card{padding:19px}.downloads{grid-template-columns:1fr}.hero{padding-top:45px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="صفحه اصلی">
+        <span class="brand-icon">✦</span>
+        <span>گوشه‌ای از دنیای من</span>
+      </a>
+      <span class="tag">مجموعه پروژه‌ها · ۱۴۰۵</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span> ساخته‌شده با ایده، کنجکاوی و کدنویسی</div>
+        <h1>پروژه‌های <span>من</span></h1>
+        <p class="intro">اینجا می‌تونی پروژه‌هایی رو که ساختم ببینی؛ از ابزارهای آموزشی تا وب‌سایت‌هایی که برای ساده‌تر و بهتر کردن کارها طراحی شدن. برای ورود به هر پروژه یا دریافت نسخه موردنظرت، روی گزینه مربوطه بزن.</p>
+      </section>
+
+      <div class="section-title">پروژه‌ها</div>
+      <section class="projects">
+        <article class="card" style="--glow:rgba(59,130,246,.18);--icon-bg:#2563eb25;--icon-border:#60a5fa55">
+          <div class="card-head">
+            <div class="project-icon">📚</div>
+            <div>
+              <h2>درسنامه</h2>
+              <div class="subtitle">پلتفرم آموزشی · نسخه وب و دسکتاپ</div>
+            </div>
+          </div>
+          <p class="desc">یک ابزار آموزشی برای دسترسی راحت‌تر به محتوای درسی؛ در نسخه نصبی، قابلیت‌های هوش مصنوعی هم در دسترس هستند.</p>
+          <div class="links">
+            <a class="btn primary" href="https://mohammad123-98.github.io/darsnameh-web/#/home" target="_blank" rel="noopener">🌐 ورود به نسخه وب <span>←</span></a>
+          </div>
+          <div class="note">دریافت نسخه نصبی متناسب با سیستم‌عامل:</div>
+          <div class="downloads">
+            <a class="download" href="https://github.com/mahdifun292/darsnameh/releases/download/v1.1.0/Darsnameh-Portable-1.1.0.exe" target="_blank" rel="noopener">
+              <span class="file-icon">🪟</span><span><strong>ویندوز · پرتابل</strong><small>بدون نیاز به نصب</small></span>
+            </a>
+            <a class="download" href="https://github.com/mahdifun292/darsnameh/releases/download/v1.1.0/Darsnameh-Setup-1.1.0.exe" target="_blank" rel="noopener">
+              <span class="file-icon">💿</span><span><strong>ویندوز · نصبی</strong><small>فایل Setup</small></span>
+            </a>
+            <a class="download" href="https://github.com/mahdifun292/darsnameh/releases/download/v1.1.0/Darsnameh-1.1.0-amd64.deb" target="_blank" rel="noopener">
+              <span class="file-icon">🐧</span><span><strong>لینوکس · DEB</strong><small>مناسب توزیع‌های مبتنی بر Debian</small></span>
+            </a>
+            <a class="download" href="https://github.com/mahdifun292/darsnameh/releases/download/v1.1.0/Darsnameh-1.1.0-x86_64.AppImage" target="_blank" rel="noopener">
+              <span class="file-icon">🐧</span><span><strong>لینوکس · AppImage</strong><small>نسخه قابل‌حمل</small></span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" style="--glow:rgba(139,92,246,.2);--icon-bg:#7c3aed25;--icon-border:#a78bfa55">
+          <div class="card-head">
+            <div class="project-icon">🚪</div>
+            <div>
+              <h2>دروازه دانش</h2>
+              <div class="subtitle">وب‌سایت آموزشی</div>
+            </div>
+          </div>
+          <p class="desc">دروازه‌ای برای دسترسی به فضای آموزشی و محتوای مرتبط با یادگیری؛ ساده، در دسترس و تحت وب.</p>
+          <div class="links">
+            <a class="btn primary" href="https://mahdifun292.github.io/Portal/" target="_blank" rel="noopener">🚀 ورود به دروازه دانش <span>←</span></a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>طراحی‌شده با <span>✦</span> برای معرفی پروژه‌ها · <span>۱۴۰۵</span></footer>
+  </div>
+</body>
+</html>
